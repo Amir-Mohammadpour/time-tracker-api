@@ -21,7 +21,7 @@ def user():
 
 
 @pytest.fixture
-def user():
+def another_user():
     return UserFactory()
 
 
