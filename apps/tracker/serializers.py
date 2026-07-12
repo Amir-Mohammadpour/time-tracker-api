@@ -1,5 +1,4 @@
-from datetime import timezone
-
+from django.utils import timezone
 from rest_framework import serializers
 
 from apps.tasks.models import Task
@@ -29,32 +28,31 @@ class TimeEntrySerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ["id", "start_time", "end_time", "duration"]
 
-        def get_task_name(self, obj):
-            return obj.task.name
+    def get_task_name(self, obj):
+        return obj.task.name
 
-        def get_project_name(self, obj):
-            return obj.task.project.name
+    def get_project_name(self, obj):
+        return obj.task.project.name
 
-        def get_duration_in_hours(self, obj):
-            return obj.duration_in_hours
+    def get_duration_in_hours(self, obj):
+        return obj.duration_in_hours
 
-        def get_is_running(self, obj):
-            return obj.is_running
+    def get_is_running(self, obj):
+        return obj.is_running
 
-        def to_representation(self, instance):
-            data = super().to_representation(instance)
-
-            if instance.duration:
-                total_seconds = int(instance.duration.total_seconds())
-                hours = total_seconds // 3600
-                minutes = (total_seconds % 3600) // 60
-                seconds = total_seconds % 60
-                data["duration"] = {
-                    "hours": hours,
-                    "minutes": minutes,
-                    "seconds": seconds,
-                }
-            return data
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if instance.duration:
+            total_seconds = int(instance.duration.total_seconds())
+            hours = total_seconds // 3600
+            minutes = (total_seconds % 3600) // 60
+            seconds = total_seconds % 60
+            data["duration"] = {
+                "hours": hours,
+                "minutes": minutes,
+                "seconds": seconds,
+            }
+        return data
 
 
 class StartTimerSerializer(serializers.ModelSerializer):
@@ -82,9 +80,9 @@ class StartTimerSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 "یک timer در حال اجراست. ابتدا آن را متوقف کنید"
             )
-        
+
         task = attrs.get("task")
-        if  not task.project.is_active :
+        if not task.project.is_active:
             raise serializers.ValidationError("این پروژه غیر فعال هست")
 
         return attrs
