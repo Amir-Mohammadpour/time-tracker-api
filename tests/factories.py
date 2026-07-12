@@ -1,6 +1,6 @@
 import factory
+from django.utils import timezone
 from django.contrib.auth import get_user_model
-
 from apps.projects.models import Project
 from apps.tasks.models import Task
 from apps.tracker.models import TimeEntry
@@ -11,6 +11,7 @@ User = get_user_model()
 class UserFactory(factory.django.DjangoModelFactory):
     class Meta:
         model = User
+        skip_postgeneration_save = True
 
     email = factory.Sequence(lambda n: f"user{n}@test.com")
     full_name = factory.Sequence(lambda n: f"Test User {n}")
@@ -44,9 +45,5 @@ class TimeEntryFactory(factory.django.DjangoModelFactory):
 
     user = factory.SubFactory(UserFactory)
     task = factory.SubFactory(TaskFactory)
-    start_time = factory.LazyFunction(
-        lambda: __import__(
-            "django.utils.timezone", fromlist=["timezone"]
-        ).timezone.now()
-    )
+    start_time = factory.LazyFunction(timezone.now)
     note = "Test note"
