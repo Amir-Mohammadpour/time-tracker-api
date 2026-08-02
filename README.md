@@ -30,7 +30,7 @@ docker compose up --build
 ### Without Docker
 
 ```bash
-git clone https://github.com/yourusername/time-tracker-api.git
+git clone https://github.com/Amir-Mohammadpour/time-tracker-api.git
 cd time-tracker-api
 python -m venv venv
 venv\Scripts\activate
