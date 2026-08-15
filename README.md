@@ -21,7 +21,7 @@ A RESTful API for tracking time spent on projects and tasks, built with Django R
 ### With Docker (Recommended)
 
 ```bash
-git clone https://github.com/yourusername/time-tracker-api.git
+git clone https://github.com/Amir-Mohammadpour/time-tracker-api.git
 cd time-tracker-api
 cp .env.example .env
 docker compose up --build
